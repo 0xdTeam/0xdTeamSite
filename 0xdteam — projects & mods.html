@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>0xdteam — projects &amp; mods</title>
+<meta name="claude:search" content="Landing page for 0xdteam, a small team that makes projects and mods. Minimalist hacker style: monospace wordmark, green accent, a faint background pattern of repeated 0xd, a terminal block and contact links. Similar to a developer or modding team homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f6;--fg:#0d0f12;--mute:#5b6470;--acc:#0f9d58;--line:rgba(13,15,18,.14);--card:#ffffff;--pat:rgba(13,15,18,.07);
+  --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,'Courier New',monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d0f12;--fg:#f2f4f7;--mute:#8b93a1;--acc:#4ade80;--line:rgba(242,244,247,.14);--card:#14171c;--pat:rgba(242,244,247,.07)}
+}
+:root[data-theme="dark"]{--bg:#0d0f12;--fg:#f2f4f7;--mute:#8b93a1;--acc:#4ade80;--line:rgba(242,244,247,.14);--card:#14171c;--pat:rgba(242,244,247,.07)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.field{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;font-weight:700;font-size:20px;line-height:34px;white-space:pre;color:var(--pat);opacity:.8;
+  -webkit-mask-image:linear-gradient(#000,#000 40%,transparent 100%);mask-image:linear-gradient(#000,#000 40%,transparent 100%)}
+.field i{font-style:normal;color:var(--acc);opacity:.45}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px}.logo b{color:var(--acc)}
+nav{display:flex;gap:22px;font-size:14px;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.hero{position:relative;padding:110px 0 90px;text-align:center}
+.hero::before{content:"";position:absolute;inset:-30px -25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,var(--bg) 25%,transparent 72%)}
+h1{margin:0;font-size:clamp(44px,12vw,128px);font-weight:800;letter-spacing:-.03em;line-height:1}
+h1 b{color:var(--acc);text-shadow:0 0 36px color-mix(in srgb,var(--acc) 40%,transparent)}h1 span{color:var(--mute)}
+.bar{width:90px;height:8px;border-radius:2px;background:var(--acc);margin:22px auto 0;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+.tag{margin:34px 0 0;font-size:clamp(18px,3vw,26px)}
+.sub{margin:10px auto 0;max-width:520px;color:var(--mute)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{padding:12px 22px;border:1px solid var(--acc);border-radius:4px;font-weight:700;font-size:14px}
+.btn.p{background:var(--acc);color:var(--bg)}
+.btn:hover{opacity:.85}
+h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 22px}
+section{padding:50px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.card h3{margin:0 0 8px;font-size:22px}.card h3 b{color:var(--acc)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.term .top{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.term pre{margin:0;padding:20px;font-family:var(--mono);font-size:15px;line-height:1.9;white-space:pre}
+.g{color:var(--acc)}.m{color:var(--mute)}
+.join{text-align:center}
+.join p{color:var(--mute);margin:0 0 26px}
+footer{border-top:1px solid var(--line);padding:26px 24px;margin-top:40px;text-align:center;color:var(--mute);font-size:13px;background:var(--bg)}
+@media (max-width:560px){nav{gap:14px;font-size:13px}.hero{padding:70px 0 60px}}
+</style>
+</head>
+<body>
+<div class="field" id="field" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#top">0x<b>d</b>team</a>
+  <nav><a href="#what">What we do</a><a href="#build">Build</a><a href="#join">Join</a></nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>0x<b>d</b><span>team</span></h1>
+    <div class="bar"></div>
+    <p class="tag">We make projects &amp; mods.</p>
+    <p class="sub">A small team building things from scratch and bending games to our will.</p>
+    <div class="btns">
+      <a class="btn p" href="#what">See what we do</a>
+      <a class="btn" href="#join">Join the team</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="what">
+      <h2>// what we do</h2>
+      <div class="grid">
+        <div class="card"><h3><b>0x1</b> Projects</h3><p>Original tools, games and experiments, built from scratch and shipped.</p></div>
+        <div class="card"><h3><b>0x2</b> Mods</h3><p>Mods that extend, fix and remix the games we love.</p></div>
+        <div class="card"><h3><b>0x3</b> Community</h3><p>Ideas, feedback and builds from the people who use what we make.</p></div>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>// how we work</h2>
+      <div class="term">
+        <div class="top">root@0xdteam:~</div>
+<pre><span class="g">$</span> 0xdteam --make projects mods
+<span class="m">&gt; idea ......... ok</span>
+<span class="m">&gt; build ........ ok</span>
+<span class="m">&gt; ship ......... ok</span>
+<span class="g">$</span> _</pre>
+      </div>
+    </section>
+
+    <section id="join" class="join">
+      <h2>// join us</h2>
+      <p>Got an idea, a mod request or want to build with us? Come say hi.</p>
+      <div class="btns">
+        <a class="btn p" href="#">Discord</a>
+        <a class="btn" href="#">GitHub</a>
+        <a class="btn" href="#">YouTube</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>© 0xdteam · made with 0x<span class="g">d</span></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('field');
+  if(!f)return;
+  function draw(){
+    var rows=Math.ceil(window.innerHeight/34)+1,cols=Math.ceil(window.innerWidth/48)+2,h='';
+    for(var r=0;r<rows;r++){
+      var line=r%2?'  ':'';
+      for(var c=0;c<cols;c++){
+        var hi=Math.abs(c/cols-0.5)>0.3&&Math.random()<0.07;
+        line+=hi?'<i>0xd</i> ':'0xd ';
+      }
+      h+='<div>'+line+'</div>';
+    }
+    f.innerHTML=h;
+  }
+  draw();
+  var t;
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,200)});
+})();
+</script>
+</body>
+</html>
